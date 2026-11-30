@@ -23,9 +23,7 @@
     },
     "delivery": {
       "paths": [
-        ".github/workflows/deploy.yml",
-        "Dockerfile.gate",
-        "scripts/container-gate.sh"
+        ".github/workflows/deploy.yml"
       ],
       "rules": [
         "docs/agent/verification.md",

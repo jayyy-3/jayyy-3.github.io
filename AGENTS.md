@@ -26,10 +26,10 @@
 
 ## Delivery
 - Use the smallest applicable profile in `docs/agent/verification.md`. Unknown/build/security-sensitive changes require full verification. A failing required check blocks promotion.
-- Record-only changes use the classified docs graph. Tooling/runtime changes use `npm run gate` for clean Node 20 verification before push. Commit the tested tree before pushing.
+- Local: `npm run agent:verify` + `git diff --check`, push, then read CI/Preview (the clean-environment authority; no container gate). Reproduce locally only on CI failure. Local Supabase is optional: `colima start` first, `npm run local:stop` after; DB types come from the CI artifact.
 - Runtime delivery: branch checks → immutable Preview and smoke → approved merge → immutable/apex/www readback. Pure evidence docs run their required checks without deploying.
 - Report code verification, deployment verification, and user acceptance separately. Route-shell or direct-API checks do not establish a working editor journey.
 - CMS handoff remains `revalidation_required` until the existing strict production golden-workflow audit passes. Local tests cannot promote that status.
 
 ## Closeout
-Update task phase/blockers and current observations; regenerate summaries; record scope, exact evidence, failures/retries and residual risks in WORKLOG. Preserve historical IDs and references when archiving. Run harness/path checks for docs and the required change-profile checks for code. Final response states the result, validation and any concrete remaining dependency.
+Update task phase/blockers and current observations; regenerate summaries; record scope, exact evidence, failures/retries and residual risks in WORKLOG. Preserve historical IDs and references when archiving. Run harness/path checks for docs and the required change-profile checks for code. After merge, remove the task worktree and run `npm run local:stop`. Final response states the result, validation and any concrete remaining dependency.

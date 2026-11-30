@@ -36,3 +36,10 @@ test-results/
 
 # CLI version-cache metadata is local tooling state.
 supabase/.temp/
+
+# Business records (invoices, CPD certificates) live outside the repo in
+# ~/Documents/20_Clients/Urblo/records/; scratch is per-session.
+output/
+outputs/
+tmp/
+_scratch/

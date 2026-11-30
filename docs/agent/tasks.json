@@ -1,8 +1,57 @@
 {
   "version": 2,
-  "lastUpdated": "2026-10-22",
+  "lastUpdated": "2026-11-30",
   "archive": "docs/archive/2026-09-09/completed-tasks.json",
   "tasks": [
+    {
+      "id": "NOW-DELIVERY-CI-VERIFY-001",
+      "status": "now",
+      "phase": "awaiting_external",
+      "priority": 0.01,
+      "summary": "Remove the local container gate (Dockerfile.gate, scripts/container-gate.sh, npm run gate, .dockerignore) and make local Docker/Supabase optional: local agent:verify + git diff --check, push, then GitHub CI and Preview are the clean-environment authority.",
+      "modules": [
+        "delivery",
+        "harness"
+      ],
+      "files": [
+        "AGENTS.md",
+        "docs/OPERATING_PROTOCOL.md",
+        "docs/agent/verification.md",
+        "docs/LOCAL_DEVELOPMENT.md",
+        "docs/architecture/delivery.md",
+        "docs/agent/modules.json",
+        "scripts/_lib/verification.mjs",
+        "scripts/check-harness.mjs",
+        "scripts/check-verification.mjs",
+    "scripts/check-doc-paths.mjs",
+        "scripts/agent-doctor.mjs",
+        "package.json",
+        ".gitignore"
+      ],
+      "acceptance": [
+        "No gate script, Dockerfile.gate, container-gate.sh or .dockerignore remains; no live rule tells an agent to run npm run gate.",
+        "AGENTS.md and OPERATING_PROTOCOL describe the loop agent:verify + git diff --check -> push -> CI/Preview, local reproduction only on CI failure, optional local Supabase with colima start / local:stop, CI database.ts as the type reference, and worktree removal + local:stop at closeout.",
+        "Local agent:verify and branch CI pass; PR left unmerged for Jay; no production deployment."
+      ],
+      "verification": [
+        "npm run agent:verify",
+        "git diff --check",
+        "branch CI (quality)"
+      ],
+      "evidenceRefs": [
+        "docs/WORKLOG.md"
+      ],
+      "authorization": {
+        "source": "Jay, 2026-11-30: ~/Documents/00_System/tasks/2026-11-30_B_urblo-workflow.md (approved).",
+        "included": [
+          "Task branch claude/optional-docker in an isolated worktree, local checks, git push and one pull request against main."
+        ],
+        "excluded": [
+          "Merging, production deployment, production data, codex/project-hotspots-* and codex/qr-stone-pages branches."
+        ]
+      },
+      "nextAction": "Jay reviews and merges the PR; afterwards remove worktree ../Urblo-wt-optional-docker."
+    },
     {
       "id": "NOW-PROJECT-IMAGE-PRESENTATION-001",
       "status": "now",
@@ -44,7 +93,7 @@
         "Hero, gallery grid and points images are unchanged; DESIGN.md Content blocks records the rules; existing Preview projects show no horizontal overflow or landscape regression; one PR left unmerged."
       ],
       "verification": [
-        "npm run gate",
+        "npm run agent:verify, then branch CI",
         "npx vitest run",
         "npm run agent:check",
         "git diff --check",
@@ -100,7 +149,7 @@
         "Counting tests show 7, 16 and 30 private images publish within the limit and 31/50 fail fast; local isolated stack publishes 16 and 30 images with no public orphans; no migration, RPC, RLS or draft-model change; PR left unmerged."
       ],
       "verification": [
-        "npm run gate",
+        "npm run agent:verify, then branch CI",
         "npx vitest run",
         "npm run agent:check",
         "git diff --check",
@@ -155,7 +204,7 @@
         "No database migration and no new Function endpoint; all gates and guards pass; PR left unmerged."
       ],
       "verification": [
-        "npm run gate",
+        "npm run agent:verify, then branch CI",
         "npm run agent:check",
         "git diff --check",
         "npx vitest run",
@@ -207,7 +256,7 @@
         "Branch Preview smoke passes and the PR is left unmerged for Jay."
       ],
       "verification": [
-        "npm run gate",
+        "npm run agent:verify, then branch CI",
         "npm run agent:check",
         "git diff --check",
         "npm run agent:cloudflare-preview-smoke -- --base-url <branch preview>"
@@ -255,7 +304,7 @@
       "verification": [
         "npm run agent:stone-workspace",
         "npm run agent:stone-adoption-plan",
-        "npm run gate",
+        "npm run agent:verify, then branch CI",
         "npm run agent:admin-cms-predeploy",
         "npm run agent:admin-config-gate"
       ],
@@ -313,7 +362,7 @@
         "Jay accepts the result (not self-certified)."
       ],
       "verification": [
-        "npm run gate",
+        "npm run agent:verify, then branch CI",
         "npm run agent:check",
         "npm run agent:stone-workspace",
         "npm run agent:admin-crud-coverage",
@@ -373,7 +422,7 @@
         "Jay accepts the result (not self-certified)."
       ],
       "verification": [
-        "npm run gate",
+        "npm run agent:verify, then branch CI",
         "npm run agent:stone-workspace",
         "npm run agent:admin-crud-coverage",
         "npm run agent:public-supabase-readiness",
@@ -433,7 +482,7 @@
         "Jay and Claude accept the result (not self-certified)."
       ],
       "verification": [
-        "npm run gate",
+        "npm run agent:verify, then branch CI",
         "npm run agent:check",
         "git diff --check",
         "npx vitest run",
@@ -994,7 +1043,7 @@
         "npm run agent:admin-crud-coverage (updated for behavior-level expectations; do not preserve obsolete UI strings)",
         "npm run agent:admin-cms-predeploy",
         "npm run agent:admin-config-gate",
-        "npm run gate before push",
+        "npm run agent:verify, then branch CI",
         "npm run agent:cloudflare-preview-smoke -- --base-url https://<branch-preview>.urblo.pages.dev",
         "Browser: verify aggregate edit, one Save, unsaved draft preview, visual hotspot movement, inline media, publish, public readback, and archive on the preview deployment",
         "Jay: complete the unassisted under-five-minute fool test",
@@ -1052,7 +1101,7 @@
         "npx tsc -b",
         "npm run agent:smoke",
         "npm run agent:check",
-        "npm run gate before push",
+        "npm run agent:verify, then branch CI",
         "npm run agent:cloudflare-preview-smoke -- --base-url https://<branch-preview>.urblo-site.pages.dev",
         "Browser: desktop and 390px Homepage/Products/Tuscany/Blueocean interaction, console health, and horizontal overflow",
         "iOS WeChat and Android WeChat real-device playback acceptance",
@@ -1111,7 +1160,7 @@
       ],
       "verification": [
         "npm run local:verify",
-        "npm run gate"
+        "npm run agent:verify, then branch CI"
       ],
       "evidenceRefs": [
         "docs/MAINTAINABILITY_AUDIT.md",

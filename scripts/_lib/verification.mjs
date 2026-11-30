@@ -53,7 +53,7 @@ export const suites = {
   tooling: ['harness', 'classifier', 'lint', 'knip', 'db-types', 'functions-types'],
   smoke,
   admin,
-  container: [...smoke, ...admin, 'classifier', 'local-boundary', 'deployment-readiness', 'knip'],
+  source: [...smoke, ...admin, 'classifier', 'local-boundary', 'deployment-readiness', 'knip'],
   runtime: [...smoke, ...admin, 'classifier', 'local-boundary', 'deployment-readiness', 'knip', 'browser'],
   migrations: [...smoke, ...admin, 'classifier', 'local-boundary', 'deployment-readiness', 'knip', 'browser'],
 }
@@ -71,13 +71,13 @@ export function resolveChecks(suite) {
   return ordered
 }
 export function pathCategory(path) {
-  if (/^scripts\/(?:container-gate|deploy|build|release)/.test(path)) return 'runtime'
+  if (/^scripts\/(?:deploy|build|release)/.test(path)) return 'runtime'
   // Tests and their config never enter the deployed bundle (functions/ and public/ files always deploy).
   if (/^(?:tests\/|vitest\.config\.[cm]?[jt]s$|src\/.*\.test\.tsx?$)/.test(path)) return 'tooling'
   if (/^supabase\/migrations\//.test(path)) return 'migrations'
   // The colleague quick guide is bundled into the admin Help drawer, so it is a build input.
   if (path === 'docs/ADMIN_EDITOR_GUIDE.md') return 'runtime'
-  if (/^(src\/|public\/|functions\/|supabase\/|\.github\/|Dockerfile|\.dockerignore$|package(?:-lock)?\.json$|(?:vite|tsconfig|tailwind|postcss|eslint|wrangler)[^/]*|index\.html$)/.test(path)) return 'runtime'
+  if (/^(src\/|public\/|functions\/|supabase\/|\.github\/|package(?:-lock)?\.json$|(?:vite|tsconfig|tailwind|postcss|eslint|wrangler)[^/]*|index\.html$)/.test(path)) return 'runtime'
   if (/^(scripts\/|\.nvmrc$|\.node-version$)/.test(path)) return 'tooling'
   if (/^(docs\/|AGENTS\.md$|README\.md$|\.gitattributes$)/.test(path)) return 'docs'
   return 'runtime'
@@ -86,7 +86,7 @@ export function classify(paths) {
   const categories = paths.map(pathCategory)
   const suite = ['migrations', 'runtime', 'tooling', 'docs'].find(value => categories.includes(value)) ?? 'docs'
   // Changes to executable validation can affect release guarantees; run the complete source graph.
-  return { category: suite, suite: suite === 'tooling' ? 'container' : suite, deploy: ['runtime', 'migrations'].includes(suite), paths }
+  return { category: suite, suite: suite === 'tooling' ? 'source' : suite, deploy: ['runtime', 'migrations'].includes(suite), paths }
 }
 export function parseNameStatus(value) {
   const fields = value.split('\0'); const paths = []

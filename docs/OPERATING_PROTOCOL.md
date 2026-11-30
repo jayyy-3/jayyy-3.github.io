@@ -1,6 +1,6 @@
 # Operating protocol
 
-Last updated: 2026-09-26
+Last updated: 2026-11-30
 
 ## One task, one scope
 At task start, inspect the checkout, current task, relevant modules and required environments. Use a worktree if unrelated edits exist. Record the objective, acceptance and authorization already supplied by the user. Source files and verified runtime observations win over stale prose; correct the state without silently changing product requirements.
@@ -10,7 +10,7 @@ Task authorization persists for that scope. Repository work, local synthetic tes
 ## Verification and release
 Use `docs/agent/verification.md` as the single profile matrix. Check selection must account for renamed/deleted files and build inputs; unknown changes fail closed to full verification. Every required check must pass. A retry is retained alongside the first failure, not rewritten as a clean first pass.
 
-Use classified `agent:verify` for record-only changes; they do not deploy. For tooling/runtime changes, clean Node 20 `npm run gate` is the compatibility baseline before a push. It tests the working tree; commit exactly those changes before push. If Docker is unavailable, explicitly record host Node version and run equivalent build, lint, smoke, harness and diff checks; do not call that a container result.
+Local loop: `npm run agent:verify` and `git diff --check`, commit the tested tree, push, read the PR's CI and Preview. GitHub CI (clean Node 20 `npm ci`, same graph; runtime changes add isolated `local:verify`, Preview and the `database.ts` artifact) is the clean-environment evidence; there is no local container gate. Reproduce locally only when CI fails. Local Supabase is optional (migrations, CI reproduction): `colima start` first, `npm run local:stop` after; see `docs/LOCAL_DEVELOPMENT.md`.
 
 Runtime release is branch → local verification → immutable Cloudflare Preview → deployed smoke → approved merge → production immutable/apex/www readback. Release records are per wave (Jay, 2026-09-26): each code PR carries its own branch Preview evidence; the production immutable/apex/www readback and the `status.json` release block are recorded once per merged wave, not per PR. CI waits up to three minutes for apex and www to serve the immutable deployment before its readback smoke. Evidence-only documentation changes use the docs profile once classified CI is deployed. Build/deployment configuration and public content never qualify solely because their file extension is Markdown or JSON.
 
@@ -30,4 +30,4 @@ For UI, claim or composition changes: review `docs/brand-baseline.md` and `docs/
 Use `docs/WORKLOG.md` for new evidence, and its immutable archive for old records. WORKLOG sections and task `notes` are append-only; when parallel branches conflict there, keep both sides in order (union merge) and regenerate HANDOFF/NEXT_STEPS/README with `npm run agent:state`, never hand-merge them. Retired material goes to a new dated `docs/archive/<date>/` directory with a byte manifest the harness verifies. Production evidence must identify its deployment and test boundary. A later docs-only SHA may cite the earlier runtime evidence only when runtime inputs are unchanged. Never update a verification date merely to silence GC.
 
 ## Definition of completion
-Required checks passed; summaries regenerated; current observations consistent; evidence and failures retained; user acceptance and external work accurately labelled. A production-readback failure keeps release verification incomplete and reports the known-good rollback reference. A missing administrator permission does not stop unaffected repository implementation.
+Required checks passed; summaries regenerated; task worktree removed and local stack stopped after merge; current observations consistent; evidence and failures retained; user acceptance and external work accurately labelled. A production-readback failure keeps release verification incomplete and reports the known-good rollback reference. A missing administrator permission does not stop unaffected repository implementation.

@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "lastUpdated": "2026-10-27",
-  "currentTaskId": "NOW-PROJECT-IMAGE-PRESENTATION-001",
+  "lastUpdated": "2026-11-30",
+  "currentTaskId": "NOW-DELIVERY-CI-VERIFY-001",
   "sourceOfTruth": {
     "currentState": "docs/agent/status.json",
     "taskQueue": "docs/agent/tasks.json",
@@ -10,12 +10,12 @@
     "adminHandoffEvidence": "docs/agent/admin-handoff-evidence.json"
   },
   "release": {
-    "observedAt": "2026-10-27",
-    "repositorySha": "32f800e5fb7dce81f58f62244e6acf76840a98c2",
-    "runtimeSha": "32f800e5fb7dce81f58f62244e6acf76840a98c2",
-    "verifiedRuntimeUrl": "https://731a5f35.urblo-site.pages.dev",
-    "ciRunId": 40450877973,
-    "note": "Stone editor now merges newly published finish definitions into saved drafts on load (#111), so Leather appears in every stone editor as tailored on request without marking the draft dirty; persisted on the next save or publish. Merge 32f800e deployed as immutable 731a5f35; apex bound smoke passed; admin gate reached all routes but flagged a \"corrupt or truncated\" console error for the 5.3 MB Minos Grey honed original (media 340, uploaded 2026-10-27 03:33): the file is a valid 5541x3693 progressive JPEG and renders on the public page through the resized variant, so the error is the gate navigating away mid-download, not a broken asset.",
+    "observedAt": "2026-11-20",
+    "repositorySha": "8ee4fee9b676890b5da00e541c5792fddbc2d3bf",
+    "runtimeSha": "e4db9eb06df694434f264b52f17bb4a5d4e799a8",
+    "verifiedRuntimeUrl": "https://51d5b8e5.urblo-site.pages.dev",
+    "ciRunId": 44720307454,
+    "note": "Phone required on every lead form, browser and /api/enquiries + /api/sample-requests (#113). Merge e4db9eb deployed as immutable 51d5b8e5 with apex/www smoke; no-write readback passed. origin/main 8ee4fee adds only the release record (#114).",
     "evidenceRefs": [
       "docs/WORKLOG.md"
     ]
@@ -42,11 +42,12 @@
       "serverBindings": "configured_2026-09-09"
     },
     "local": {
-      "status": "four_synthetic_workflows_verified",
+      "status": "optional_ci_runs_isolated_verify",
       "testPolicy": "synthetic_local_only",
       "apiOrigin": "http://127.0.0.1:57321",
       "appOrigin": "http://127.0.0.1:8788",
-      "projectId": "urblo-isolated-v1"
+      "projectId": "urblo-isolated-v1",
+      "note": "Optional since 2026-11-30 (migrations, CI reproduction); see docs/LOCAL_DEVELOPMENT.md."
     }
   },
   "externalDependencies": [
@@ -76,8 +77,8 @@
     ]
   },
   "lastCompletedTask": {
-    "id": "NOW-STONE-DRAFT-FINISHES-001",
-    "summary": "Saved stone drafts gain new published finishes on load (#111), released 2026-10-27."
+    "id": "claude/required-phone (#113)",
+    "summary": "Phone required on every lead form, released 2026-11-20."
   },
   "historicalObservations": "docs/archive/2026-09-26/manifest.json"
 }

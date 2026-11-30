@@ -31,6 +31,8 @@ const allowedMissing = new Set([
   'scripts/check-forms-api.mjs',
   // Archived 2026-09-26 to docs/archive/2026-09-26/ (byte manifest there); WORKLOG evidence still cites the old path.
   'docs/agent/stone-library-adoption-plan.json',
+  // Retired 2026-11-30 by NOW-DELIVERY-CI-VERIFY-001 (container gate removed; CI is the clean environment); WORKLOG and archived evidence still cite it.
+  'scripts/container-gate.sh',
 ])
 const pathPrefixes = [
   '.github/',
