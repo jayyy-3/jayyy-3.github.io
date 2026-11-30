@@ -6,11 +6,11 @@ assert.deepEqual(sanitized, { status: 500, details: { authorization: '[redacted]
 assert.equal(sanitizeDiagnostic('Bearer private-value'), 'Bearer [redacted]')
 for (const path of ['README.md', 'AGENTS.md', 'docs/HANDOFF.md', 'docs/agent/tasks.json']) assert.equal(classify([path]).deploy, false, path)
 for (const path of ['src/App.tsx', 'public/articles/content.md', 'public/data.json', 'package.json', '.github/workflows/deploy.yml', 'vite.config.ts', 'unknown.txt', '.gitignore']) assert.equal(classify([path]).deploy, true, path)
-assert.equal(classify(['scripts/check-harness.mjs']).suite, 'container')
+assert.equal(classify(['scripts/check-harness.mjs']).suite, 'source')
 // The quick guide ships inside the admin bundle (Help drawer); editing it must rebuild and deploy.
 assert.deepEqual([classify(['docs/ADMIN_EDITOR_GUIDE.md']).category, classify(['docs/ADMIN_EDITOR_GUIDE.md']).deploy], ['runtime', true])
 assert.equal(classify(['docs/ADMIN_OPERATIONS_RUNBOOK.md']).deploy, false)
-for (const suite of ['docs', 'admin', 'container', 'runtime']) assert.ok(resolveChecks(suite).includes('guide'), `${suite} runs the quick guide check`)
+for (const suite of ['docs', 'admin', 'source', 'runtime']) assert.ok(resolveChecks(suite).includes('guide'), `${suite} runs the quick guide check`)
 assert.equal(classify(['supabase/migrations/example.sql']).category, 'migrations')
 assert.deepEqual(parseNameStatus('R100\0src/old.ts\0docs/new.md\0D\0public/old.json\0'), ['src/old.ts', 'docs/new.md', 'public/old.json'])
 assert.equal(classify(parseNameStatus('R100\0src/old.ts\0docs/new.md\0')).deploy, true)
@@ -22,18 +22,18 @@ for (const suite of Object.keys(suites)) {
   assert.equal(ids.length, new Set(ids).size, suite)
   if (ids.includes('routes')) assert.ok(ids.indexOf('build') < ids.indexOf('routes'))
 }
-assert.equal(resolveChecks('container').filter(id => id === 'build').length, 1)
+assert.equal(resolveChecks('source').filter(id => id === 'build').length, 1)
 assert.ok(resolveChecks('runtime').includes('browser'))
-for (const suite of ['tooling', 'container', 'runtime', 'migrations']) assert.ok(resolveChecks(suite).includes('knip'), `${suite} runs knip`)
-// Unit tests: test-only changes run the full source graph (container) but never deploy.
+for (const suite of ['tooling', 'source', 'runtime', 'migrations']) assert.ok(resolveChecks(suite).includes('knip'), `${suite} runs knip`)
+// Unit tests: test-only changes run the full source graph but never deploy.
 for (const path of ['tests/forms-api.test.ts', 'tests/setup/no-network.ts', 'src/pages/admin/AdminProductsPage.test.ts', 'vitest.config.ts']) {
-  assert.deepEqual([classify([path]).category, classify([path]).suite, classify([path]).deploy], ['tooling', 'container', false], path)
+  assert.deepEqual([classify([path]).category, classify([path]).suite, classify([path]).deploy], ['tooling', 'source', false], path)
 }
 for (const path of ['functions/api/example.test.ts', 'public/example.test.ts', 'src/pages/admin/AdminProductsPage.tsx']) assert.equal(classify([path]).deploy, true, path)
 assert.equal(classify(['src/pages/admin/AdminProductsPage.test.ts', 'src/pages/admin/AdminProductsPage.tsx']).deploy, true)
-for (const suite of ['smoke', 'admin', 'container', 'runtime', 'migrations']) assert.ok(resolveChecks(suite).includes('unit'), `${suite} includes unit`)
+for (const suite of ['smoke', 'admin', 'source', 'runtime', 'migrations']) assert.ok(resolveChecks(suite).includes('unit'), `${suite} includes unit`)
 assert.ok(!resolveChecks('docs').includes('unit'))
-for (const suite of ['smoke', 'container', 'runtime', 'migrations']) assert.ok(resolveChecks(suite).includes('ui-tokens'), `${suite} runs the public type-scale ratchet`)
+for (const suite of ['smoke', 'source', 'runtime', 'migrations']) assert.ok(resolveChecks(suite).includes('ui-tokens'), `${suite} runs the public type-scale ratchet`)
 console.log('Verification classification, rename/delete fail-closed handling, dependencies and deduplication passed.')
 
 // Exercise actual Git records and fingerprints, not just handcrafted path arrays.

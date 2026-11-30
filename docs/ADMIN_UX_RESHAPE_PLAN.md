@@ -33,7 +33,7 @@ This plan changes the SHAPE of the admin, not its security posture. RLS, draft-f
 2. A full edit needs exactly one Save and no confirm dialogs.
 3. Preview uses the same public components as the live page.
 4. No editor-facing surface shows bucket names, promotion language, per-child publish controls, migration/fallback language or raw coordinates.
-5. `npm run gate` passes before push; anonymous/public boundary proofs and bundle budgets still hold.
+5. `npm run agent:verify` passes before push and branch CI passes; anonymous/public boundary proofs and bundle budgets still hold.
 
 ## Anti-goals
 

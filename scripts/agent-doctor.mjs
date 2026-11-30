@@ -7,11 +7,11 @@ if (!['local', 'preview', 'production'].includes(target)) throw new Error('Targe
 const status = JSON.parse(readFileSync('docs/agent/status.json', 'utf8'))
 const observations = []
 const add = (name, ready, detail) => observations.push({ name, ready, detail })
-add('node', Number(process.versions.node.split('.')[0]) >= (target === 'local' ? 22 : 20), `Node ${process.versions.node}; local Functions require Node 22+, source compatibility is verified in the Node 20 container`)
+add('node', Number(process.versions.node.split('.')[0]) >= (target === 'local' ? 22 : 20), `Node ${process.versions.node}; local Functions require Node 22+, Node 20 source compatibility is verified by CI`)
 add('dependencies', existsSync('node_modules'), 'Locked dependencies installed locally')
 if (target === 'local') {
   const docker = spawnSync('docker', ['info', '--format', '{{.ServerVersion}}'], { encoding: 'utf8', timeout: 10000 })
-  add('docker', docker.status === 0, docker.status === 0 ? 'Docker daemon is available' : 'Docker is not reachable from this process; check socket permissions or start Docker')
+  add('docker', docker.status === 0, docker.status === 0 ? 'Docker daemon is available' : 'Docker is not reachable from this process; only needed for local Supabase; run colima start first')
   add('supabase-config', existsSync('supabase/config.toml'), 'Local stack configuration; never uses linked production project')
   add('local-seed', existsSync('supabase/seed.sql'), 'Synthetic seed required for reset and journey checks')
 } else {

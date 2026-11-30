@@ -1,10 +1,10 @@
 # Isolated local development
 
-This environment uses synthetic data only. Cloudflare Preview still connects to production and remains read-only for maintenance QA.
+This environment uses synthetic data only. It is optional: day-to-day changes rely on `npm run agent:verify` locally and GitHub CI, which runs `local:verify` on every runtime PR. Start it only to write or test a migration or to reproduce a CI failure, and run `npm run local:stop` when finished. Database types come from the CI `database.ts` artifact. Cloudflare Preview still connects to production and remains read-only for maintenance QA.
 
 ## Start from a clean checkout
 
-Prerequisites: Docker running on a local Unix socket, Node 22+ for Wrangler 4.130.0, and `npm ci`. The source/container gate continues to use Node 20; `.nvmrc` describes that verification baseline. Supabase CLI is pinned at 2.117.0 and its local PostgreSQL major version is 17.
+Prerequisites: Docker running on a local Unix socket (Colima was removed from this Mac on 2026-11-30; recreate it with `colima start`), Node 22+ for Wrangler 4.130.0, and `npm ci`. CI's clean source verification uses Node 20; `.nvmrc` describes that verification baseline. Supabase CLI is pinned at 2.117.0 and its local PostgreSQL major version is 17.
 
 1. Run `npm run agent:doctor -- --target local` for prerequisite diagnostics.
 2. Run `npm run local:start` to start `urblo-isolated-v1`, apply migrations and seed synthetic accounts, two draft Articles and a test image.
@@ -22,7 +22,7 @@ Stop `local:dev`, then run `npm run local:verify`. It checks target guards, star
 - `npm run local:reset` replaces only this synthetic local database with migrations and fixtures.
 - `npm run local:journeys` repeats the current browser journey against an already running `local:dev`.
 - `npm run local:status` reads local prerequisites without printing keys.
-- `npm run local:stop` stops this local project's containers while preserving its Docker data.
+- `npm run local:stop` stops this local project's containers while preserving its Docker data. Always run it when you finish; `colima stop` afterwards frees the VM.
 
 The wrappers reject cloud targets, linked projects, remote Docker contexts, inherited provider credentials and a same-named container belonging to another checkout. They do not accept `--linked`, `--project-ref` or arbitrary database URLs. To demonstrate fail-closed behavior, `npm run local:reset -- --api-url https://urblo.com.au` must fail before any Docker command or write. Do not use raw linked CLI reset commands as substitutes.
 

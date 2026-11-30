@@ -9,7 +9,7 @@ Build, deployment, Pages Functions routing and static Cloudflare config, plus th
   - Pipeline: `npm ci` -> `npm run build` -> copy `dist/index.html` to `dist/404.html` -> deploy `dist/` to GitHub Pages
   - GitHub Pages does not read Cloudflare `_redirects`; `dist/404.html` is a short-term SPA fallback so direct clean-route visits can load the React app during the GitHub Pages preview period.
   - This fallback does not change the launch target and should not be treated as the final Cloudflare Pages routing mechanism.
-- Local pre-push gate: `npm run gate` (`scripts/container-gate.sh`) checks whitespace, then runs the deduplicated verification graph in clean Node 20. Build includes TypeScript; the graph runs each selected check once per configuration. Ignored dotenv/local binding files are excluded from the image. CI uses Node 22 for pinned Wrangler and isolated Functions verification. Delivery/category rules live in `docs/OPERATING_PROTOCOL.md` and `docs/agent/verification.md`.
+- Pre-push: `npm run agent:verify` and `git diff --check` on the host. Clean-environment verification is GitHub CI (`npm ci` with Node 20 and the same deduplicated graph; there is no local container gate since 2026-11-30). Build includes TypeScript; the graph runs each selected check once per configuration. CI uses Node 22 for pinned Wrangler and isolated Functions verification. Delivery/category rules live in `docs/OPERATING_PROTOCOL.md` and `docs/agent/verification.md`.
 - Launch target deployment workflow:
   - Cloudflare Pages Git integration builds the repository.
   - Build command: `npm run build`

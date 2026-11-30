@@ -24,7 +24,7 @@ Before running live form/admin/preview checks, `npm run agent:live-readiness` ca
 - Build command: `npm run build`.
 - Output directory: `dist`.
 - Production branch: `main`.
-- Node version: pin the Cloudflare Pages build environment to `NODE_VERSION=20`, matching the repository gate and deployment workflow.
+- Node version: pin the Cloudflare Pages build environment to `NODE_VERSION=20`, matching `.nvmrc` and the CI verification workflow.
 
 ### Routing
 - The app now uses React Router `BrowserRouter` for clean URLs.
